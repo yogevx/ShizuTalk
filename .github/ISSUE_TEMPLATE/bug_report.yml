@@ -1,0 +1,38 @@
+name: A call was not recorded, or something else is wrong
+description: Tell us what happened so it can be fixed.
+labels: [bug]
+body:
+  - type: input
+    id: phone
+    attributes:
+      label: Phone model
+      placeholder: Pixel 9
+    validations:
+      required: true
+  - type: input
+    id: android
+    attributes:
+      label: Android version
+      placeholder: Android 17
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ShizuTalk version
+      description: Settings > About > Version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: check
+    attributes:
+      label: Result of Check now
+      description: Settings > Shizuku > Status, then Check now in the setup screen. Copy the text it shows.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead. Please do not attach recordings of real calls.
+    validations:
+      required: true
