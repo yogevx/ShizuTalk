@@ -26,8 +26,8 @@ Android does not let regular apps hear calls. The built-in recorders that exist 
 - **Both sides, on their own channels.** Your voice and the other person's are captured separately, so the transcript can say who said what.
 - **Transcripts on the phone.** Speech is recognized offline with open models for English, 25 European languages, Russian and Hebrew. Audio never leaves the device.
 - **Summaries on the phone.** Each call gets a one-sentence summary with up to two key details, written in the language of the call, plus a few words in the call list saying what it was about. Gemini Nano writes them on Pixel 9 and newer; other phones can download an optional model that runs on the phone.
-- **You choose which calls.** Record every call, only numbers that are not in your contacts, only hidden numbers, or only the calls you start yourself, with the Record button or an optional floating button. Recording starts when a call connects and stops when it ends; the transcript follows on its own, and the summary is ready a few seconds after you open the app.
-- **Easy to find and share.** Categories, pins, names, descriptions and transcript lines you can edit, a player with speed, skip silence and earpiece mode, and sharing of a whole call or just the part that matters.
+- **You choose which calls.** Pick any mix of contacts, numbers not in your contacts and hidden numbers, separately for incoming and outgoing calls, with always and never exceptions. Any other call can be recorded by hand from the notification or an optional floating button. Recording starts when a call connects and stops when it ends; the transcript follows on its own, and the summary is ready a few seconds after you open the app.
+- **Easy to find and share.** Search every word of every transcript, filter by contact, length or date, sort calls into categories, and share a whole call or just the part that matters. Recordings are saved as Opus, AAC or MP3, and can be converted or imported from the phone.
 - **Private.** No ads, no analytics, no accounts. An optional app lock keeps calls behind your fingerprint or screen lock.
 
 ## Screenshots
@@ -105,7 +105,7 @@ In some places everyone on a call must agree to be recorded. You are responsible
 
 ## Status
 
-Version 0.3 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 0.4 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
