@@ -86,7 +86,7 @@ The APK's signing certificate SHA-256:
 
 ## Languages
 
-The app is in 12 languages; pick one for ShizuTalk alone in Settings > Appearance > Language. Transcripts use these models:
+The app is in 12 languages; pick one in ShizuTalk under Settings > Appearance > Language. Transcripts use these models:
 
 | Model | Languages | Download | License |
 |---|---|---|---|
@@ -110,7 +110,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 1.2 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 1.3 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
