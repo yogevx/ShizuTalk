@@ -27,9 +27,10 @@ Android does not let regular apps hear calls, and built-in recorders announce th
 - **Offline transcripts** in English, 25 European languages, Russian and Hebrew.
 - **Summaries on the phone:** one sentence with the key details, plus a few words in the call list.
 - **You choose which calls:** contacts, other numbers and hidden numbers, incoming and outgoing, with always and never exceptions.
-- **Any other call** can be recorded from the notification or an optional floating button.
+- **Any other call** can be recorded from the notification or an optional floating button, allowed through Shizuku in one tap.
 - **Easy to find:** contact photos, search across every transcript, filters, and categories.
 - **Your files:** Opus, AAC or MP3; share a whole call or just a part, or import audio from the phone.
+- **In your language:** English, Spanish, Portuguese, Hindi, Indonesian, Russian, German, French, Japanese, Arabic, Turkish and Hebrew.
 - **Private:** no ads, analytics or accounts, and an optional app lock.
 
 ## Screenshots
@@ -75,7 +76,7 @@ flowchart LR
 
 1. Install [Shizuku](https://shizuku.rikka.app/download/) and start it with wireless debugging.
 2. Download the latest `ShizuTalk-*.apk` from [Releases](../../releases/latest) and install it.
-3. Open ShizuTalk and follow the setup. **Check now** confirms which call audio your phone gives ShizuTalk.
+3. Open ShizuTalk and follow the setup. **Check now** says whether your phone is ready to record calls.
 
 The APK's signing certificate SHA-256:
 
@@ -84,6 +85,8 @@ The APK's signing certificate SHA-256:
 ```
 
 ## Languages
+
+The app is in 12 languages; pick one for ShizuTalk alone in Settings > Appearance > Language. Transcripts use these models:
 
 | Model | Languages | Download | License |
 |---|---|---|---|
@@ -107,7 +110,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 0.5 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 1.2 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
