@@ -104,6 +104,8 @@ Models come from pinned Hugging Face commits and are checked against their SHA-2
 - The internet is used only to download the speech and summary models and, if you allow it, to check this page for new versions.
 - No accounts, ads, analytics or crash reporting.
 
+The full policy is in [PRIVACY.md](PRIVACY.md).
+
 ## Recording laws
 
 In some places everyone on a call must agree to be recorded. Follow the law where you and the other person are. ShizuTalk does not play an announcement.
