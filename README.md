@@ -7,7 +7,7 @@
 **Call recording for Pixel, transcribed and summarized on the phone.**
 
 Both sides of every call, a transcript that shows who said what, and a short summary.
-No root, no account, nothing uploaded.
+No root, no account. Nothing leaves the phone unless you turn on Google Drive backup.
 
 [![Latest release](https://img.shields.io/github/v/release/yogevx/ShizuTalk?color=00687A&label=release)](../../releases/latest)
 [![Android 14+](https://img.shields.io/badge/Android-14%2B-00687A?logo=android&logoColor=white)](#requirements)
@@ -24,12 +24,13 @@ No root, no account, nothing uploaded.
 Android does not let regular apps hear calls, and built-in recorders announce themselves, work in few countries or keep transcripts for the newest phones. ShizuTalk takes another route:
 
 - **Both sides, on their own channels**, so the transcript knows who said what.
-- **Offline transcripts** in English, 25 European languages, Russian and Hebrew.
+- **Offline transcripts** in 31 languages: English, Hebrew, Arabic, Russian, Hindi, Japanese, Turkish, Indonesian and 23 more European ones.
 - **Summaries on the phone:** one sentence with the key details, plus a few words in the call list.
 - **You choose which calls:** contacts, other numbers and hidden numbers, incoming and outgoing, with always and never exceptions.
 - **Any other call** can be recorded from the notification or an optional floating button, allowed through Shizuku in one tap.
-- **Easy to find:** contact photos, search across every transcript, filters, and categories.
-- **Your files:** Opus, AAC or MP3; share a whole call or just a part, or import audio from the phone.
+- **Easy to find:** contact photos, Incoming, Outgoing and Pinned filters, categories, and search across every transcript.
+- **Your files:** Opus, AAC or MP3; share a whole call in an instant or just a part, or import audio from the phone.
+- **Optional Google Drive backup:** recordings, transcripts and summaries go to your own Drive. Free up space on the phone and still play them, and bring them back on a new phone. ShizuTalk sees only the files it puts there.
 - **In your language:** English, Spanish, Portuguese, Hindi, Indonesian, Russian, German, French, Japanese, Arabic, Turkish and Hebrew.
 - **Private:** no ads, analytics or accounts, and an optional app lock.
 
@@ -69,7 +70,7 @@ flowchart LR
 |---|---|
 | Phone | Pixel 8 or newer, Android 14 or newer. Other phones may work but are not tested. |
 | Shizuku | Version 13 or newer, started with **wireless debugging** (not root). Start it again after every reboot. |
-| Transcripts | One speech model, 69 MB to 639 MB depending on the language. |
+| Transcripts | One speech model, 69 MB to 640 MB depending on the language. |
 | Summaries | Gemini Nano on Pixel 9 and newer (not with an unlocked bootloader), or an optional 1.6 GB download. |
 
 ## Install
@@ -91,17 +92,19 @@ The app is in 12 languages; pick one in ShizuTalk under Settings > Appearance > 
 | Model | Languages | Download | License |
 |---|---|---|---|
 | [NVIDIA Parakeet TDT 110M](https://huggingface.co/nvidia/parakeet-tdt_ctc-110m) | English | 130 MB | CC BY 4.0 |
-| [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | 25 European languages | 639 MB | CC BY 4.0 |
+| [Parakeet Ultra](https://huggingface.co/moondream/parakeet-ultra), Moondream's training of [NVIDIA Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | 25 European languages | 640 MB | CC BY 4.0 |
 | [NVIDIA FastConformer](https://huggingface.co/nvidia/stt_de_fastconformer_hybrid_large_pc) | German | 130 MB | CC BY 4.0 |
-| [GigaAM v3](https://huggingface.co/csukuangfj/sherpa-onnx-nemo-transducer-punct-giga-am-v3-russian-2025-12-16) | Russian | 221 MB | MIT |
+| [GigaAM v4](https://huggingface.co/ai-sage/GigaAM-v4) | Russian and English | 236 MB | MIT |
 | [ivrit.ai Zipformer](https://huggingface.co/ivrit-ai/zipformer2-66m-streaming-he) | Hebrew | 69 MB | CC BY 4.0 |
+| [Rumble-2-Flash](https://huggingface.co/Reson8/Rumble-2-Flash), based on [Qwen3-ASR 0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | Arabic, Hindi, Indonesian, Turkish | 621 MB | Apache-2.0 |
+| [Haas-ja v1.0](https://huggingface.co/third-intelligence/Haas-ja-v1.0) | Japanese | 629 MB | Apache-2.0 |
 
-Models come from pinned Hugging Face commits and are checked against their SHA-256. Summaries follow the language of the call.
+Models come from pinned Hugging Face commits and are checked against their SHA-256. Arabic, Hindi, Indonesian and Turkish share one download. If you downloaded the earlier multilingual or Russian model, it keeps working until you tap Update in Settings. Summaries follow the language of the call.
 
 ## Privacy
 
-- Recordings, transcripts and summaries stay in the app's private storage, out of backups, unless you choose a folder in Settings > Storage.
-- The internet is used only to download the speech and summary models and, if you allow it, to check this page for new versions.
+- Recordings, transcripts and summaries stay in the app's private storage, out of backups, unless you choose a folder in Settings > Storage or turn on Google Drive backup.
+- The internet is used only to download the speech and summary models, to check this page for new versions if you allow it, and to back up to your own Google Drive if you turn that on. Drive backup uses the `drive.file` permission, so ShizuTalk can see only the files it creates there.
 - No accounts, ads, analytics or crash reporting.
 
 The full policy is in [PRIVACY.md](PRIVACY.md).
@@ -112,7 +115,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 1.3 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 1.4 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
