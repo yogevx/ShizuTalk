@@ -115,7 +115,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 1.5 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 1.6 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
