@@ -28,9 +28,9 @@ Android does not let regular apps hear calls, and built-in recorders announce th
 - **Summaries on the phone:** one sentence with the key details, plus a few words in the call list.
 - **You choose which calls:** contacts, other numbers and hidden numbers, incoming and outgoing, with always and never exceptions.
 - **Any other call** can be recorded from the notification or an optional floating button, allowed through Shizuku in one tap.
-- **Easy to find:** contact photos, Incoming, Outgoing and Pinned filters, categories, and search across every transcript.
+- **Easy to find:** contact photos, Incoming, Outgoing and Pinned filters, categories, and search across every transcript. Swipe a call to pin, delete, back up or share it.
 - **Your files:** Opus, AAC or MP3; share a whole call in an instant or just a part, or import audio from the phone.
-- **Optional Google Drive backup:** recordings, transcripts and summaries go to your own Drive. Free up space on the phone and still play them, and bring them back on a new phone. ShizuTalk sees only the files it puts there.
+- **Optional Google Drive backup:** recordings, transcripts and summaries go to your own Drive. Back up the calls you pick at any time, free up space on the phone and still play them, and bring them back on a new phone. ShizuTalk sees only the files it puts there.
 - **In your language:** English, Spanish, Portuguese, Hindi, Indonesian, Russian, German, French, Japanese, Arabic, Turkish and Hebrew.
 - **Private:** no ads, analytics or accounts, and an optional app lock.
 
@@ -115,7 +115,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 1.4 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 1.5 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
