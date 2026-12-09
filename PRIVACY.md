@@ -23,7 +23,7 @@ ShizuTalk goes online only to:
 If you connect Google Drive in Settings > Storage:
 
 - ShizuTalk asks Google for the `drive.file` permission only. With it, ShizuTalk can see and change only the files it creates in your Drive, never your other files.
-- ShizuTalk uploads the recordings you choose, with a small file holding each call's details (number, contact name, time, length, transcript, summary and your notes), to a ShizuTalk folder in your Drive. It downloads them back when you play or restore a call.
+- ShizuTalk uploads the recordings you choose, with a small file holding each call's details (number, contact name, the app the call was in, time, length, transcript, summary and your notes) and, for calls with a transcript or summary, a readable text copy of them, to a ShizuTalk folder in your Drive. It downloads them back when you play or restore a call.
 - The files go directly from your phone to your own Google account. No one else, including the ShizuTalk developer, receives or can read them.
 - You can disconnect at any time in Settings > Storage, and delete the ShizuTalk folder from your Drive yourself.
 
