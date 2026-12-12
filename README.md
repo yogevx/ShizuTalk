@@ -27,8 +27,8 @@ Android does not let regular apps hear calls, and built-in recorders announce th
 - **Offline transcripts** in 31 languages: English, Hebrew, Arabic, Russian, Hindi, Japanese, Turkish, Indonesian and 23 more European ones.
 - **Summaries on the phone:** one sentence with the key details, plus a few words in the call list.
 - **You choose which calls:** contacts, other numbers and hidden numbers, incoming and outgoing, with always and never exceptions.
-- **Any other call** can be recorded from the notification, even on the lock screen, or from an optional floating button, allowed through Shizuku in one tap.
-- **Easy to find:** contact photos, the app's name on WhatsApp, Meet and other app calls, Incoming, Outgoing and Pinned filters, categories in your own order, and search across every transcript and every setting. Swipe a call to pin, delete, back up or share it.
+- **Any other call** can be recorded from the notification or from an optional floating button, both on the lock screen too. The button is allowed through Shizuku in one tap.
+- **Easy to find:** contact photos, the app's name on WhatsApp, Meet and other app calls, Incoming, Outgoing and Pinned filters, categories in your own order, and search across every transcript and every setting. Swipe a call to pin, delete, back up or share it, or long press and drag to select several.
 - **Your files:** Opus, AAC or MP3; share a whole call in an instant or just a part, save its summary and transcript as a text file, or import audio from the phone.
 - **Optional Google Drive backup:** recordings, transcripts and summaries go to your own Drive, with a text file of each transcript you can read on a computer. Back up the calls you pick at any time, free up space on the phone and still play and transcribe them, and bring them back on a new phone. ShizuTalk sees only the files it puts there.
 - **In your language:** English, Spanish, Portuguese, Hindi, Indonesian, Russian, German, French, Japanese, Arabic, Turkish and Hebrew.
@@ -115,7 +115,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 2.2 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 2.3 is tested on a Pixel 9 (Android 17) in English and Hebrew and on the Android 17 emulator. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
