@@ -28,7 +28,7 @@ Android does not let regular apps hear calls, and built-in recorders announce th
 - **Summaries on the phone:** one sentence with the key details, plus a few words in the call list.
 - **You choose which calls:** contacts, other numbers and hidden numbers, incoming and outgoing, with always and never exceptions, and which apps' calls (WhatsApp, Meet and others) are recorded, separately for a work profile.
 - **Any other call** can be recorded from the notification or from an optional floating button, both on the lock screen too. The button is allowed through Shizuku in one tap.
-- **Easy to find:** contact photos, the app's name on WhatsApp, Meet and other app calls, Incoming, Outgoing and Pinned filters, categories in your own order that can fill themselves by contact or by rules (words said in the call, direction, length), and search across every transcript and every setting. Swipe a call to pin, delete, back up or share it, or long press and drag to select several.
+- **Easy to find:** contact photos, the app's name on WhatsApp, Meet and other app calls, Incoming, Outgoing and Pinned filters, categories with your own icons and colors, in your own order, that can fill themselves by contact or by rules (words said in the call, direction, length), and search across every transcript and every setting. Swipe a call to pin, delete, back up or share it, or long press and drag to select several.
 - **AI search (optional):** find a call by what it was about, even when you don't remember the words. It runs on the phone after a 417 MB download.
 - **Your files:** Opus, AAC or MP3; share a whole call in an instant, several calls at once, or just a part, save its summary and transcript as a text file, or import audio from the phone.
 - **Optional Google Drive backup:** recordings, transcripts and summaries go to your own Drive, with a text file of each transcript you can read on a computer. Back up the calls you pick at any time, free up space on the phone and still play and transcribe them, and bring them back on a new phone. ShizuTalk sees only the files it puts there.
@@ -117,7 +117,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 2.9 is tested on the Android 17 emulator in English and Hebrew. The part that captures call audio is unchanged since 2.5, which is tested on a Pixel 9 (Android 17). If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 2.10 is tested on the Android 17 emulator in English and Hebrew. The part that captures call audio is unchanged since 2.5, which is tested on a Pixel 9 (Android 17). If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
