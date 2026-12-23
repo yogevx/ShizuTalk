@@ -62,7 +62,7 @@ flowchart LR
 1. When a call connects, the capture service writes the uplink and downlink as the left and right channels of an Opus file. If one side comes back silent, it switches to the combined call audio for the rest of the call.
 2. The service runs on its own, so a call keeps recording even if Android stops the app.
 3. After the call, each channel is transcribed separately and the pieces are merged into turns.
-4. Gemini Nano summarizes through ML Kit's Prompt API. Android lets only the app on screen use it, so the summary is made the next time you open ShizuTalk, in about ten seconds. Phones without Gemini Nano can download Qwen3.5 2B (1.6 GB), which runs on the phone with llama.cpp.
+4. Gemini Nano summarizes through ML Kit's Prompt API. Android lets only the app on screen use it, so the summary is made the next time you open ShizuTalk, in about ten seconds. Phones without Gemini Nano can download Gemma 4 E2B (2.6 GB, more accurate) or Qwen3.5 2B (1.6 GB, smaller), which run on the phone with llama.cpp.
 
 ## Requirements
 
@@ -71,7 +71,7 @@ flowchart LR
 | Phone | Pixel 8 or newer, Android 14 or newer. Other phones may work but are not tested. |
 | Shizuku | Version 13 or newer, started with **wireless debugging** (not root). Start it again after every reboot. |
 | Transcripts | One speech model, 69 MB to 640 MB depending on the language. |
-| Summaries | Gemini Nano on Pixel 9 and newer (not with an unlocked bootloader), or an optional 1.6 GB download. |
+| Summaries | Gemini Nano on Pixel 9 and newer (not with an unlocked bootloader), or an optional download: Gemma 4 E2B (2.6 GB) or Qwen3.5 2B (1.6 GB), best with 6 GB of memory or more. |
 
 ## Install
 
@@ -115,7 +115,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 2.6 is tested on the Android 17 emulator in English and Hebrew. Call recording is unchanged since 2.5, which is tested on a Pixel 9 (Android 17). If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 2.7 is tested on the Android 17 emulator in English and Hebrew. Call recording is unchanged since 2.5, which is tested on a Pixel 9 (Android 17). If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
@@ -123,7 +123,7 @@ Version 2.6 is tested on the Android 17 emulator in English and Hebrew. Call rec
 - Call capture adapted from [scrcpy](https://github.com/Genymobile/scrcpy) (Apache-2.0)
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0) for on-device speech recognition
 - [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android) for Gemini Nano
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) and [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) (Apache-2.0) for summaries without Gemini Nano
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), [Gemma 4 E2B](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF) (Apache-2.0) and [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) (Apache-2.0) for summaries without Gemini Nano
 - [AndroidX Media3](https://github.com/androidx/media) (Apache-2.0) for playback
 - Jetpack Compose with Material 3 Expressive
 
