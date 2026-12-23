@@ -1,20 +1,20 @@
 # ShizuTalk privacy policy
 
-Last updated: December 6, 2026
+Last updated: December 23, 2026
 
 ShizuTalk records phone calls on your phone, transcribes them and summarizes them. This page explains what happens to that data.
 
 ## On your phone
 
 - Recordings, transcripts, summaries and notes are kept in the app's private storage on your phone, or in a folder you choose in Settings > Storage.
-- Transcripts and summaries are made on the phone. Your calls are not sent to any server for that.
+- Transcripts, summaries and AI search are made on the phone. Your calls are not sent to any server for that.
 - ShizuTalk has no accounts, ads, analytics or crash reporting.
 
 ## The internet
 
 ShizuTalk goes online only to:
 
-- download the speech and summary models you choose,
+- download the speech, summary and search models you choose,
 - check this GitHub page for new versions, if you allow it,
 - back up to your Google Drive, only if you turn that on.
 

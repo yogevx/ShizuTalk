@@ -28,7 +28,8 @@ Android does not let regular apps hear calls, and built-in recorders announce th
 - **Summaries on the phone:** one sentence with the key details, plus a few words in the call list.
 - **You choose which calls:** contacts, other numbers and hidden numbers, incoming and outgoing, with always and never exceptions, and which apps' calls (WhatsApp, Meet and others) are recorded.
 - **Any other call** can be recorded from the notification or from an optional floating button, both on the lock screen too. The button is allowed through Shizuku in one tap.
-- **Easy to find:** contact photos, the app's name on WhatsApp, Meet and other app calls, Incoming, Outgoing and Pinned filters, categories in your own order, and search across every transcript and every setting. Swipe a call to pin, delete, back up or share it, or long press and drag to select several.
+- **Easy to find:** contact photos, the app's name on WhatsApp, Meet and other app calls, Incoming, Outgoing and Pinned filters, categories in your own order that can fill themselves by contact, and search across every transcript and every setting. Swipe a call to pin, delete, back up or share it, or long press and drag to select several.
+- **AI search (optional):** find a call by what it was about, even when you don't remember the words. It runs on the phone after a 417 MB download.
 - **Your files:** Opus, AAC or MP3; share a whole call in an instant, several calls at once, or just a part, save its summary and transcript as a text file, or import audio from the phone.
 - **Optional Google Drive backup:** recordings, transcripts and summaries go to your own Drive, with a text file of each transcript you can read on a computer. Back up the calls you pick at any time, free up space on the phone and still play and transcribe them, and bring them back on a new phone. ShizuTalk sees only the files it puts there.
 - **In your language:** English, Spanish, Portuguese, Hindi, Indonesian, Russian, German, French, Japanese, Arabic, Turkish and Hebrew.
@@ -72,6 +73,7 @@ flowchart LR
 | Shizuku | Version 13 or newer, started with **wireless debugging** (not root). Start it again after every reboot. |
 | Transcripts | One speech model, 69 MB to 640 MB depending on the language. |
 | Summaries | Gemini Nano on Pixel 9 and newer (not with an unlocked bootloader), or an optional download: Gemma 4 E2B (2.6 GB) or Qwen3.5 2B (1.6 GB), best with 6 GB of memory or more. |
+| AI search | An optional 417 MB download. |
 
 ## Install
 
@@ -99,12 +101,12 @@ The app is in 12 languages; pick one in ShizuTalk under Settings > Appearance > 
 | [Rumble-2-Flash](https://huggingface.co/Reson8/Rumble-2-Flash), based on [Qwen3-ASR 0.6B](https://huggingface.co/Qwen/Qwen3-ASR-0.6B) | Arabic, Hindi, Indonesian, Turkish | 621 MB | Apache-2.0 |
 | [Haas-ja v1.0](https://huggingface.co/third-intelligence/Haas-ja-v1.0) | Japanese | 629 MB | Apache-2.0 |
 
-Models come from pinned Hugging Face commits and are checked against their SHA-256. Arabic, Hindi, Indonesian and Turkish share one download. If you downloaded the earlier multilingual or Russian model, it keeps working until you tap Update in Settings. Summaries follow the language of the call.
+Models come from pinned Hugging Face commits and are checked against their SHA-256. Arabic, Hindi, Indonesian and Turkish share one download. If you downloaded the earlier multilingual or Russian model, it keeps working until you tap Update in Settings. Summaries follow the language of the call. AI search uses one model for all languages.
 
 ## Privacy
 
 - Recordings, transcripts and summaries stay in the app's private storage, out of backups, unless you choose a folder in Settings > Storage or turn on Google Drive backup.
-- The internet is used only to download the speech and summary models, to check this page for new versions if you allow it, and to back up to your own Google Drive if you turn that on. Drive backup uses the `drive.file` permission, so ShizuTalk can see only the files it creates there.
+- The internet is used only to download the speech, summary and search models, to check this page for new versions if you allow it, and to back up to your own Google Drive if you turn that on. Drive backup uses the `drive.file` permission, so ShizuTalk can see only the files it creates there.
 - No accounts, ads, analytics or crash reporting.
 
 The full policy is in [PRIVACY.md](PRIVACY.md).
@@ -115,7 +117,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 2.7 is tested on the Android 17 emulator in English and Hebrew. Call recording is unchanged since 2.5, which is tested on a Pixel 9 (Android 17). If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 2.8 is tested on the Android 17 emulator in English and Hebrew. Call recording is unchanged since 2.5, which is tested on a Pixel 9 (Android 17). If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
@@ -124,9 +126,10 @@ Version 2.7 is tested on the Android 17 emulator in English and Hebrew. Call rec
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0) for on-device speech recognition
 - [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android) for Gemini Nano
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), [Gemma 4 E2B](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF) (Apache-2.0) and [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) (Apache-2.0) for summaries without Gemini Nano
+- [BGE-M3](https://huggingface.co/BAAI/bge-m3) (MIT) for AI search, also with llama.cpp
 - [AndroidX Media3](https://github.com/androidx/media) (Apache-2.0) for playback
 - Jetpack Compose with Material 3 Expressive
 
 ## Licenses
 
-ShizuTalk is free to download and use. It is built on open-source software and openly licensed speech models; their notices and license texts are in the app under **Settings > About > Licenses**.
+ShizuTalk is free to download and use. It is built on open-source software and openly licensed models; their notices and license texts are in the app under **Settings > About > Licenses**.
