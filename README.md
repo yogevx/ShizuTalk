@@ -63,7 +63,7 @@ flowchart LR
 1. When a call connects, the capture service writes the uplink and downlink as the left and right channels of an Opus file. If one side comes back silent, it switches to the combined call audio for the rest of the call.
 2. The service runs on its own, so a call keeps recording even if Android stops the app.
 3. After the call, each channel is transcribed separately and the pieces are merged into turns.
-4. Gemini Nano summarizes through ML Kit's Prompt API. Android lets only the app on screen use it, so the summary is made the next time you open ShizuTalk, in about ten seconds. Phones without Gemini Nano can download Gemma 4 E2B (2.6 GB, more accurate) or Qwen3.5 2B (1.6 GB, smaller), which run on the phone with llama.cpp.
+4. Gemini Nano summarizes through ML Kit's Prompt API. Android lets only the app on screen use it, so the summary is made the next time you open ShizuTalk, in about ten seconds. Any phone can use Gemma 4 E2B (2.6 GB, more accurate) or Qwen3.5 2B (1.6 GB, smaller) instead. They are downloaded once, run on the phone with llama.cpp, and also work while ShizuTalk is closed.
 
 ## Requirements
 
@@ -117,7 +117,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 2.10 is tested on the Android 17 emulator in English and Hebrew. The part that captures call audio is unchanged since 2.5, which is tested on a Pixel 9 (Android 17). If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 2.11 is tested on the Android 17 emulator in English and Hebrew, and its call recording on a Pixel 9 (Android 17). Recording Wi-Fi calls on Samsung phones is new in 2.11 and not yet confirmed on a Samsung phone. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Built with
 
@@ -125,7 +125,7 @@ Version 2.10 is tested on the Android 17 emulator in English and Hebrew. The par
 - Call capture adapted from [scrcpy](https://github.com/Genymobile/scrcpy) (Apache-2.0)
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) (Apache-2.0) for on-device speech recognition
 - [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android) for Gemini Nano
-- [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), [Gemma 4 E2B](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF) (Apache-2.0) and [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) (Apache-2.0) for summaries without Gemini Nano
+- [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), [Gemma 4 E2B](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF) (Apache-2.0) and [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) (Apache-2.0) for summaries with a downloaded model
 - [BGE-M3](https://huggingface.co/BAAI/bge-m3) (MIT) for AI search, also with llama.cpp
 - [AndroidX Media3](https://github.com/androidx/media) (Apache-2.0) for playback
 - Jetpack Compose with Material 3 Expressive
