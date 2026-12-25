@@ -31,7 +31,7 @@ ShizuTalk's use and transfer of information received from Google APIs adheres to
 
 ## Permissions
 
-ShizuTalk uses phone and call log access to know when a call starts and who it is with, contacts to show names and photos, notifications to tell you about recordings, and Shizuku to capture call audio. None of this leaves your phone, except the call details in a Drive backup you turned on.
+ShizuTalk uses phone and call log access to know when a call starts and who it is with, contacts to show names and photos, notifications to tell you about recordings, and Shizuku to capture call audio. During a call in another app, such as WhatsApp, ShizuTalk also uses Shizuku to see which app the call is in and to read who the call is with from that app's call notification. It keeps nothing from other notifications. None of this leaves your phone, except the call details in a Drive backup you turned on.
 
 ## Recording laws
 
