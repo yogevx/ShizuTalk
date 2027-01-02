@@ -3,8 +3,10 @@ package app.shizutalk.transcription;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 final class MissedSpeech {
     static final class Span {
@@ -23,6 +25,7 @@ final class MissedSpeech {
     static final int MOST_RETRIES = 40;
     static final int RETRY_FRAMES = 150;
     static final int CONTEXT = RATE * 2;
+    static final int MOST_ALONE = 120;
     static final int LATIN_CALL = 20;
     private static final float PEAK = 0.7f;
     private static final float MOST_GAIN = 100f;
@@ -41,6 +44,11 @@ final class MissedSpeech {
     private static final int LEAD = RATE * 2 / 5;
     private static final int GAP = RATE / 10;
     private static final int TAIL = RATE / 10;
+    private static final int LONG_TAIL = RATE * 4 / 5;
+    private static final int LATIN_SENTENCE = 4;
+    private static final int LATIN_LONG_WORD = 4;
+    private static final int LATIN_KINDS = 5;
+    private static final int LATIN_WORDS = 100;
 
     private MissedSpeech() {
     }
@@ -131,16 +139,61 @@ final class MissedSpeech {
         return out;
     }
 
+    static float[] once(float[] clip, boolean longer) {
+        return once(new float[LEAD], clip, longer);
+    }
+
+    static float[] once(float[] before, float[] clip, boolean longer) {
+        float[] out = new float[before.length + clip.length + (longer ? LONG_TAIL : TAIL)];
+        System.arraycopy(before, 0, out, 0, before.length);
+        System.arraycopy(clip, 0, out, before.length, clip.length);
+        return out;
+    }
+
+    static List<TimedWords.Word> placed(List<TimedWords.Word> heard, int length, double at, int before) {
+        int lead = before > 0 ? before : LEAD;
+        List<TimedWords.Word> out = new ArrayList<>();
+        for (TimedWords.Word w : after(heard, lead)) out.add(moved(w, length, at, lead));
+        return out;
+    }
+
+    static boolean alike(List<TimedWords.Word> a, List<TimedWords.Word> b) {
+        String x = plain(a), y = plain(b);
+        if (x.isEmpty() || y.isEmpty()) return false;
+        return x.equals(y) || Math.min(x.length(), y.length()) >= 3 && oneApart(x, y);
+    }
+
+    private static boolean oneApart(String a, String b) {
+        if (Math.abs(a.length() - b.length()) > 1) return false;
+        int from = 0;
+        while (from < a.length() && from < b.length() && a.charAt(from) == b.charAt(from)) from++;
+        int x = a.length(), y = b.length();
+        while (x > from && y > from && a.charAt(x - 1) == b.charAt(y - 1)) {
+            x--;
+            y--;
+        }
+        return x - from <= 1 && y - from <= 1;
+    }
+
+    private static List<TimedWords.Word> after(List<TimedWords.Word> heard, int lead) {
+        if (lead <= LEAD) return heard;
+        List<TimedWords.Word> out = new ArrayList<>();
+        for (TimedWords.Word w : heard) if (w.start >= (double) lead / RATE - FIRST_HEARD) out.add(w);
+        return out;
+    }
+
+    private static TimedWords.Word moved(TimedWords.Word w, int length, double at, int lead) {
+        double end = at + (double) length / RATE;
+        double start = clamp(at + w.start - (double) lead / RATE, at, end);
+        return new TimedWords.Word(w.text, start, clamp(at + w.end - (double) lead / RATE, start, end), w.join);
+    }
+
     static List<TimedWords.Word> agreed(List<TimedWords.Word> heard, int length, double at) {
         return agreed(heard, length, at, LEAD);
     }
 
     static List<TimedWords.Word> agreed(List<TimedWords.Word> heard, int length, double at, int lead) {
-        if (lead > LEAD) {
-            List<TimedWords.Word> after = new ArrayList<>();
-            for (TimedWords.Word w : heard) if (w.start >= (double) lead / RATE - FIRST_HEARD) after.add(w);
-            heard = after;
-        }
+        heard = after(heard, lead);
         String all = plain(heard);
         String said = all.substring(0, all.length() / 2);
         if (said.isEmpty() || !all.equals(said + said)) return new ArrayList<>();
@@ -149,11 +202,7 @@ final class MissedSpeech {
         List<TimedWords.Word> first = heard.subList(0, half);
         if (!plain(first).equals(said)) return new ArrayList<>();
         List<TimedWords.Word> out = new ArrayList<>();
-        double end = at + (double) length / RATE;
-        for (TimedWords.Word w : first) {
-            double start = clamp(at + w.start - (double) lead / RATE, at, end);
-            out.add(new TimedWords.Word(w.text, start, clamp(at + w.end - (double) lead / RATE, start, end), w.join));
-        }
+        for (TimedWords.Word w : first) out.add(moved(w, length, at, lead));
         return out;
     }
 
@@ -161,7 +210,7 @@ final class MissedSpeech {
         return Math.max(low, Math.min(high, v));
     }
 
-    private static String plain(List<TimedWords.Word> words) {
+    static String plain(List<TimedWords.Word> words) {
         StringBuilder out = new StringBuilder();
         for (TimedWords.Word w : words) {
             w.text.toLowerCase(Locale.ROOT).codePoints().filter(Character::isLetterOrDigit).forEach(out::appendCodePoint);
@@ -178,14 +227,32 @@ final class MissedSpeech {
         return false;
     }
 
-    static boolean doubtsLatin(boolean languageIsLatin, List<TimedWords.Word> words) {
+    static boolean doubtsLatin(boolean languageIsLatin, boolean latinCall, List<TimedWords.Word> words) {
         if (languageIsLatin) return false;
         int latin = 0, other = 0;
         for (TimedWords.Word w : words) {
             latin += letters(w.text, true);
             other += letters(w.text, false);
         }
-        return latin <= other || latin < LATIN_CALL;
+        return latin <= other || latin < LATIN_CALL || !latinCall && !spokenLatin(words);
+    }
+
+    static boolean spokenLatin(List<TimedWords.Word> words) {
+        Set<String> kinds = new HashSet<>();
+        int said = 0, i = 0;
+        while (i < words.size() && said < LATIN_WORDS) {
+            int j = i + 1;
+            while (j < words.size() && words.get(j).start - words.get(j - 1).end < TimedWords.PAUSE) j++;
+            if (j - i >= LATIN_SENTENCE) {
+                for (int k = i; k < j; k++) {
+                    if (letters(words.get(k).text, true) == 0) continue;
+                    said++;
+                    if (letters(words.get(k).text, true) >= LATIN_LONG_WORD) kinds.add(plain(words.subList(k, k + 1)));
+                }
+            }
+            i = j;
+        }
+        return kinds.size() >= LATIN_KINDS && kinds.size() * LATIN_KINDS >= said;
     }
 
     static List<TimedWords.Word> notLatin(List<TimedWords.Word> found) {

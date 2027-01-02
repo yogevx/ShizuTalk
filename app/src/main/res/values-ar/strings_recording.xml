@@ -22,4 +22,7 @@
     <string name="rules_remove">إزالة</string>
     <string name="vibrate_title">الاهتزاز عند بدء التسجيل وإيقافه</string>
     <string name="vibrate_hint">اهتزازة قصيرة واحدة عند البدء، واثنتان عند الإيقاف.</string>
+    <string name="mute_side_title">كتم صوتي في التسجيل عند كتم الميكروفون</string>
+    <string name="mute_side_hint">عند كتم الميكروفون أثناء مكالمة هاتفية، يُسجَّل طرفك صامتًا حتى تلغي الكتم. ويستمر تسجيل الطرف الآخر.</string>
+    <string name="mute_side_mono">يتطلب ستيريو، لأن وضع أحادي يدمج الطرفين في قناة واحدة. غيّره من جودة التسجيل.</string>
 </resources>

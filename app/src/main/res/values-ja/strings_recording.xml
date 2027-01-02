@@ -22,4 +22,7 @@
     <string name="rules_remove">削除</string>
     <string name="vibrate_title">録音の開始時と停止時にバイブレーション</string>
     <string name="vibrate_hint">開始時に短く 1 回、停止時に 2 回振動します。</string>
+    <string name="mute_side_title">ミュート中は自分の側を無音にする</string>
+    <string name="mute_side_hint">電話の通話中にマイクをミュートすると、ミュートを解除するまで自分の側は無音で録音されます。相手の声は録音されます。</string>
+    <string name="mute_side_mono">ステレオが必要です。モノラルでは双方が 1 つのチャンネルにまとめられます。録音品質で変更してください。</string>
 </resources>

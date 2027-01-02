@@ -221,4 +221,36 @@ public class CrosstalkTest {
         for (int t = 0; t < 4; t++) assertEquals(0, count(m[0], 450 + t * 280, 500 + t * 280));
         assertEquals(0, count(m[1], 350, 1550));
     }
+
+    @Test
+    public void linesThatOftenFollowAShortReplyAreNotItsEcho() {
+        int n = 7200;
+        float[] me = floor(n), them = floor(n);
+        for (int t = 0; t < 12; t++) {
+            syllables(them, 100 + t * 600, 140 + t * 600, 0.005f, 50 + t);
+            syllables(me, 160 + t * 600, 560 + t * 600, 0.1f, 70 + t);
+        }
+        boolean[] mine = Crosstalk.split(me, n, them, n)[0];
+        boolean[] swapped = Crosstalk.split(them, n, me, n)[1];
+        for (int f = 0; f < n; f++) if (me[f] > 0.01f) assertTrue(!mine[f] && !swapped[f]);
+    }
+
+    @Test
+    public void aSideThatRarelySpeaksDoesNotGetTheOthersLines() {
+        int n = 19800;
+        float[] me = floor(n), them = floor(n);
+        for (int t = 0; t < 6; t++) syllables(them, 200 + t * 3300, 900 + t * 3300, 0.1f, 20 + t);
+        for (int t = 0; t < 6; t++) syllables(me, 1400 + t * 3300, 1440 + t * 3300, 0.05f, 40 + t);
+        for (int f = n - 1; f >= 12; f--) me[f] += them[f - 12] * 0.004f;
+        boolean[] mine = Crosstalk.split(me, n, them, n)[0];
+        boolean[] swapped = Crosstalk.split(them, n, me, n)[1];
+        int leaked = 0;
+        for (int t = 0; t < 6; t++) {
+            assertEquals(0, count(mine, 1400 + t * 3300, 1440 + t * 3300));
+            assertEquals(0, count(swapped, 1400 + t * 3300, 1440 + t * 3300));
+            for (int f = 212 + t * 3300; f < 912 + t * 3300; f++) if (me[f] > 2e-5f) leaked++;
+        }
+        assertTrue(count(mine, 0, n) > leaked * 0.9);
+        assertTrue(count(swapped, 0, n) > leaked * 0.9);
+    }
 }

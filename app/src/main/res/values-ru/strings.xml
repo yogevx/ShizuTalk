@@ -237,7 +237,7 @@
     <string name="about_updates">Обновления и отзывы</string>
     <string name="about_updates_hint">Новые версии и сообщения об ошибках на GitHub</string>
     <string name="about_credits">Создано с помощью</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · захват звонков на основе scrcpy (Apache-2.0) · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · речевые модели: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano через ML Kit</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · захват звонков на основе scrcpy (Apache-2.0) · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · речевые модели: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano через ML Kit</string>
     <string name="about_licenses">Лицензии</string>
     <string name="about_licenses_hint">Стороннее ПО и речевые модели</string>
     <string name="about_law">Законы о записи звонков</string>

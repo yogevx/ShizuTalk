@@ -15,7 +15,7 @@ class SettingsResetTest {
     private val rules = CallRules(ContextWrapper(null), rulesStore)
 
     private fun resettable(s: Settings, r: CallRules): List<Any?> = listOf(
-        s.recordFormat, s.recordQuality, s.recordMono,
+        s.recordFormat, s.recordQuality, s.recordMono, s.muteMySide,
         s.playbackBoostDb, s.playbackSpeed, s.skipSilence, s.bothEars, s.evenSides, s.earpieceMode,
         s.notifyOnePerCall, s.notifySaved, s.notifyTranscript, s.notifySummary, s.notifyOffer, s.notifyProblems, s.notifyShizuku, s.notifyUpdate,
         s.autoUpdateCheck,
@@ -39,6 +39,7 @@ class SettingsResetTest {
         settings.recordFormat = AudioQuality.MP3
         settings.recordQuality = AudioQuality.HIGH
         settings.recordMono = true
+        settings.muteMySide = true
         settings.playbackBoostDb = 6
         settings.playbackSpeed = 1.5f
         settings.skipSilence = true

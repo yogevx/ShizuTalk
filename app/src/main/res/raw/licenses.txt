@@ -20,7 +20,7 @@ Apache License 2.0
 tinyasr (runs the speech models)
 https://github.com/dkaraush/tinyasr
 Copyright (c) the tinyasr authors
-GNU General Public License, version 3 or later
+Apache License 2.0
 
 Android Jetpack, Jetpack Compose, Jetpack Glance, WorkManager and Material Components
 Copyright (c) The Android Open Source Project
@@ -58,7 +58,12 @@ Downloaded only when you choose a language.
 TinyASR models (75 languages)
 https://huggingface.co/TelegramMessenger/TinyASR
 Copyright (c) the tinyasr authors
-GNU General Public License, version 3 or later
+Apache License 2.0
+Trained primarily on YODAS v3 (ESPnet), a corpus of Creative Commons audio, licensed CC BY 3.0
+https://huggingface.co/datasets/espnet/yodas3
+https://creativecommons.org/licenses/by/3.0/
+The Uzbek model was trained in collaboration with kotib.ai
+https://kotib.ai/
 
 Gemma 4 E2B (summary model, downloaded only if you choose it; quantized to GGUF)
 https://huggingface.co/google/gemma-4-E2B-it

@@ -223,7 +223,7 @@
     <string name="about_updates">עדכונים ומשוב</string>
     <string name="about_updates_hint">גרסאות חדשות ודיווח על באגים ב-GitHub</string>
     <string name="about_credits">נבנה עם</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · לכידת השיחות מבוססת על scrcpy (Apache-2.0) · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · מודלי דיבור: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano דרך ML Kit</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · לכידת השיחות מבוססת על scrcpy (Apache-2.0) · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · מודלי דיבור: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano דרך ML Kit</string>
     <string name="about_licenses">רישיונות</string>
     <string name="about_licenses_hint">תוכנות של צד שלישי ומודלי דיבור</string>
     <string name="about_law">חוקי הקלטה</string>

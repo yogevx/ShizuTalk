@@ -10,6 +10,8 @@ final class Crosstalk {
     static final int MIN_RUN_FRAMES = 5;
     static final int CLOSE_GAP_FRAMES = 3;
     static final double LEVEL_PERCENTILE = 0.95;
+    static final int LOUDEST_FRAMES = 50;
+    static final double USUAL_OF_LOUDEST = 0.25;
     static final double LEAK_MARGIN_DB = 10;
     static final double ACTIVE_LEVEL = 0.1;
     static final double COUPLING_PERCENTILE = 0.5;
@@ -26,7 +28,11 @@ final class Crosstalk {
     static final double MIN_CORRELATION = 0.15;
     static final double MIN_PEAK = 0.12;
     static final int EARLIEST_ECHO = -12;
-    static final double BACKWARDS_GAIN = 10;
+    static final double MOST_ECHO_GAIN = 2;
+    static final double CLEAR_ECHO = 0.3;
+    static final double FAINT_COPY = 0.25;
+    static final int MIN_COPY_FRAMES = 50;
+    static final double LOUD_SOURCE = 0.05;
     static final int MIN_RETURN_LAG = 15;
     static final int TAIL_FRAMES = 20;
     static final double TAIL_DECAY = 0.7;
@@ -108,15 +114,46 @@ final class Crosstalk {
         }
         int mineBest = best(intoMine, EARLIEST_ECHO + MAX_ECHO_LAG);
         int theirsBest = best(intoTheirs, MIN_RETURN_LAG + MAX_ECHO_LAG);
-        boolean mineFound = found(intoMine, mineBest);
-        boolean theirsFound = found(intoTheirs, theirsBest);
-        if (mineFound && (!theirsFound || intoMine[mineBest] >= intoTheirs[theirsBest])) {
+        Echo inMine = null, inTheirs = null;
+        if (found(intoMine, mineBest)) {
             int lag = mineBest - MAX_ECHO_LAG;
-            boolean backwards = lag < 0 && gain(mine, mineFrames, theirs, theirsFrames, lag) > BACKWARDS_GAIN;
-            return new Echo(backwards ? -lag : lag, intoMine[mineBest], !backwards);
+            double c = intoMine[mineBest];
+            if (lag < 0 && copied(mine, mineFrames, theirs, theirsFrames, -lag) > copied(theirs, theirsFrames, mine, mineFrames, lag)) {
+                if (possible(c, theirs, theirsFrames, mine, mineFrames, -lag)) inMine = new Echo(-lag, c, false);
+            } else if (possible(c, mine, mineFrames, theirs, theirsFrames, lag)) {
+                inMine = new Echo(lag, c, true);
+            }
         }
-        if (theirsFound) return new Echo(theirsBest - MAX_ECHO_LAG, intoTheirs[theirsBest], false);
-        return null;
+        if (found(intoTheirs, theirsBest)) {
+            int lag = theirsBest - MAX_ECHO_LAG;
+            double c = intoTheirs[theirsBest];
+            if (possible(c, theirs, theirsFrames, mine, mineFrames, lag)) inTheirs = new Echo(lag, c, false);
+        }
+        return inTheirs == null || inMine != null && inMine.correlation >= inTheirs.correlation ? inMine : inTheirs;
+    }
+
+    private static boolean possible(double correlation, float[] own, int ownFrames, float[] source, int sourceFrames, int lag) {
+        return correlation >= CLEAR_ECHO || gain(own, ownFrames, source, sourceFrames, lag) <= MOST_ECHO_GAIN;
+    }
+
+    private static double copied(float[] source, int sourceFrames, float[] own, int ownFrames, int lag) {
+        double loud = level(source, sourceFrames) * LOUD_SOURCE;
+        int n = 0;
+        double sx = 0, sy = 0, sxx = 0, syy = 0, sxy = 0;
+        for (int f = Math.max(0, lag); f < ownFrames && f - lag < sourceFrames; f++) {
+            double v = source[f - lag];
+            if (v < loud || own[f] >= v * FAINT_COPY) continue;
+            double x = Math.log10(v), y = Math.log10(Math.max(own[f], FLOOR));
+            n++;
+            sx += x;
+            sy += y;
+            sxx += x * x;
+            syy += y * y;
+            sxy += x * y;
+        }
+        if (n < MIN_COPY_FRAMES) return 0;
+        double den = Math.sqrt((sxx - sx * sx / n) * (syy - sy * sy / n));
+        return den > 0 ? (sxy - sx * sy / n) / den : 0;
     }
 
     private static int best(double[] curve, int from) {
@@ -143,24 +180,24 @@ final class Crosstalk {
 
     static double[] echoLevel(float[] own, int ownFrames, float[] other, int otherFrames, int lag) {
         double[] predicted = predicted(other, otherFrames, ownFrames, lag);
-        double gain = gain(own, ownFrames, predicted);
+        double gain = gain(own, ownFrames, predicted, level(other, otherFrames) * LOUD_SOURCE);
         if (gain < 0) return null;
         for (int f = 0; f < ownFrames; f++) predicted[f] *= gain;
         return predicted;
     }
 
     private static double gain(float[] own, int ownFrames, float[] other, int otherFrames, int lag) {
-        return gain(own, ownFrames, predicted(other, otherFrames, ownFrames, lag));
+        return gain(own, ownFrames, predicted(other, otherFrames, ownFrames, lag), level(other, otherFrames) * LOUD_SOURCE);
     }
 
-    private static double gain(float[] own, int ownFrames, double[] predicted) {
+    private static double gain(float[] own, int ownFrames, double[] predicted, double loud) {
         int active = 0;
         for (double v : predicted) if (v > 0) active++;
         if (active < 20) return -1;
         double[] on = new double[active];
         int k = 0;
         for (double v : predicted) if (v > 0) on[k++] = v;
-        double half = percentile(on, active, 0.5);
+        double half = Math.max(percentile(on, active, 0.5), loud);
         double[] ratios = new double[active];
         int r = 0;
         for (int f = 0; f < ownFrames; f++) {
@@ -316,7 +353,8 @@ final class Crosstalk {
         for (int f = 0; f < frames; f++) if (energy[f] >= FLOOR) voiced[n++] = energy[f];
         if (n == 0) return 0;
         Arrays.sort(voiced, 0, n);
-        return voiced[Math.min(n - 1, (int) (n * LEVEL_PERCENTILE))];
+        double loudest = voiced[Math.max(0, n - 1 - LOUDEST_FRAMES)];
+        return Math.max(voiced[Math.min(n - 1, (int) (n * LEVEL_PERCENTILE))], loudest * USUAL_OF_LOUDEST);
     }
 
     private static double[] smooth(float[] energy, int frames, double level) {

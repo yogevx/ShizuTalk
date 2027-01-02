@@ -195,7 +195,7 @@
     <string name="about_updates">アップデートとフィードバック</string>
     <string name="about_updates_hint">GitHub で新しいバージョンの入手とバグの報告ができます</string>
     <string name="about_credits">使用している技術</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · 通話キャプチャは scrcpy (Apache-2.0) を改変して使用 · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · 音声モデル: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · ML Kit 経由の Gemini Nano</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · 通話キャプチャは scrcpy (Apache-2.0) を改変して使用 · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · 音声モデル: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · ML Kit 経由の Gemini Nano</string>
     <string name="about_licenses">ライセンス</string>
     <string name="about_licenses_hint">サードパーティのソフトウェアと音声モデル</string>
     <string name="about_law">録音に関する法律</string>

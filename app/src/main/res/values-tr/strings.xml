@@ -209,7 +209,7 @@
     <string name="about_updates">Güncellemeler ve geri bildirim</string>
     <string name="about_updates_hint">GitHub\'da yeni sürümler ve hata bildirimleri</string>
     <string name="about_credits">Kullanılan bileşenler</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · scrcpy\'den uyarlanan arama yakalama (Apache-2.0) · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · konuşma modelleri: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · ML Kit üzerinden Gemini Nano</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · scrcpy\'den uyarlanan arama yakalama (Apache-2.0) · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · konuşma modelleri: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · ML Kit üzerinden Gemini Nano</string>
     <string name="about_licenses">Lisanslar</string>
     <string name="about_licenses_hint">Üçüncü taraf yazılımlar ve konuşma modelleri</string>
     <string name="about_law">Kayıt yasaları</string>

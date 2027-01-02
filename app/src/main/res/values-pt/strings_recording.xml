@@ -22,4 +22,7 @@
     <string name="rules_remove">Remover</string>
     <string name="vibrate_title">Vibrar quando a gravação começar e terminar</string>
     <string name="vibrate_hint">Uma vibração curta quando começa e duas quando termina.</string>
+    <string name="mute_side_title">Silenciar minha voz com o microfone mudo</string>
+    <string name="mute_side_hint">Quando você silencia o microfone em uma ligação, sua voz é gravada como silêncio até você reativá-lo. A outra pessoa continua sendo gravada.</string>
+    <string name="mute_side_mono">Requer Estéreo, porque Mono mistura as duas vozes em um só canal. Altere em Qualidade da gravação.</string>
 </resources>

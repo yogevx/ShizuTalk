@@ -22,4 +22,7 @@
     <string name="rules_remove">הסרה</string>
     <string name="vibrate_title">רטט כשההקלטה מתחילה ונעצרת</string>
     <string name="vibrate_hint">רטט קצר אחד בהתחלה, שניים בסיום.</string>
+    <string name="mute_side_title">השתקת הצד שלי כשהמיקרופון מושתק</string>
+    <string name="mute_side_hint">כשמשתיקים את המיקרופון בשיחת טלפון, הצד שלך מוקלט כשקט עד שמבטלים את ההשתקה. הצד השני ממשיך להיות מוקלט.</string>
+    <string name="mute_side_mono">דורש סטריאו, כי במונו שני הצדדים משולבים בערוץ אחד. אפשר לשנות את זה באיכות ההקלטה.</string>
 </resources>

@@ -22,4 +22,7 @@
     <string name="rules_remove">Remove</string>
     <string name="vibrate_title">Vibrate when recording starts and stops</string>
     <string name="vibrate_hint">One short buzz when it starts, two when it stops.</string>
+    <string name="mute_side_title">Silence my side while muted</string>
+    <string name="mute_side_hint">When you mute the microphone in a phone call, your side is recorded as silence until you unmute. The other person is still recorded.</string>
+    <string name="mute_side_mono">Needs Stereo, because Mono mixes both sides into one channel. Change it in Recording quality.</string>
 </resources>

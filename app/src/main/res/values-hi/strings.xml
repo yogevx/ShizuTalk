@@ -209,7 +209,7 @@
     <string name="about_updates">अपडेट और सुझाव</string>
     <string name="about_updates_hint">GitHub पर नए वर्शन और गड़बड़ी की रिपोर्ट</string>
     <string name="about_credits">इनकी मदद से बना</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · कॉल कैप्चर scrcpy (Apache-2.0) पर आधारित · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · स्पीच मॉडल: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · ML Kit के ज़रिए Gemini Nano</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · कॉल कैप्चर scrcpy (Apache-2.0) पर आधारित · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · स्पीच मॉडल: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · ML Kit के ज़रिए Gemini Nano</string>
     <string name="about_licenses">लाइसेंस</string>
     <string name="about_licenses_hint">तीसरे पक्ष के सॉफ़्टवेयर और स्पीच मॉडल</string>
     <string name="about_law">रिकॉर्डिंग से जुड़े कानून</string>

@@ -138,6 +138,7 @@ val settingsIndex: List<SettingEntry> = run {
                 R.string.format_opus, R.string.format_aac, R.string.format_mp3, R.string.channels_mono, R.string.channels_stereo,
             ),
         ),
+        SettingEntry(rec, R.string.mute_side_title, R.string.mute_side_hint, R.string.settings_audio),
         SettingEntry(rec, R.string.vibrate_title, R.string.vibrate_hint, R.string.settings_audio),
         page(sto),
         SettingEntry(sto, R.string.storage_used, keywords = listOf(R.string.space_transcript_models, R.string.space_summary_models)),

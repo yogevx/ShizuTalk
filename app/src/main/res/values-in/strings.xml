@@ -195,7 +195,7 @@
     <string name="about_updates">Update dan masukan</string>
     <string name="about_updates_hint">Versi baru dan laporan bug di GitHub</string>
     <string name="about_credits">Dibuat dengan</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · perekaman panggilan diadaptasi dari scrcpy (Apache-2.0) · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · model ucapan: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano melalui ML Kit</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · perekaman panggilan diadaptasi dari scrcpy (Apache-2.0) · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · model ucapan: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano melalui ML Kit</string>
     <string name="about_licenses">Lisensi</string>
     <string name="about_licenses_hint">Software dan model ucapan pihak ketiga</string>
     <string name="about_law">Hukum perekaman</string>

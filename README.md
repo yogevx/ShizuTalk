@@ -29,6 +29,7 @@ Android does not let regular apps hear calls, and built-in recorders announce th
 - **Read along:** the word being said is marked while a call plays. Tap a word to play from there.
 - **Summaries on the phone:** one sentence with the key details, plus a few words in the call list.
 - **You choose which calls:** contacts, other numbers and hidden numbers, incoming and outgoing, with always and never exceptions, and which apps' calls (WhatsApp, Telegram, Signal, Meet and others) are recorded, separately for a work profile.
+- **Silent while muted (optional):** when you mute the microphone in a phone call, your side of the recording stays silent until you unmute. The other person is still recorded.
 - **Any other call** can be recorded from the notification or from an optional floating button, both on the lock screen too. The button is allowed in one tap.
 - **Easy to find:** contact photos, the app's name on WhatsApp, Telegram and other app calls, with who called when the app shows it, Incoming, Outgoing and Pinned filters, categories with your own icons and colors, in your own order, that can fill themselves by rules (contacts, words said in the call, phone or app, direction, length), and search across every transcript and every setting. Swipe a call to pin, delete, back up or share it, or long press and drag to select several, for example to transcribe them again.
 - **Home screen widget:** your recent calls. Tap one to open its transcript, or press play. With the app lock on, it shows no names or numbers.
@@ -92,7 +93,7 @@ The APK's signing certificate SHA-256:
 
 ## Languages
 
-The app is in 12 languages; pick one in ShizuTalk under Settings > Appearance > Language. Transcripts use the [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) models (GPL-3.0), 32 to 42 MB each. You pick the language of your calls, and languages in the same row share one download:
+The app is in 12 languages; pick one in ShizuTalk under Settings > Appearance > Language. Transcripts use the [TinyASR](https://huggingface.co/TelegramMessenger/TinyASR) models (Apache-2.0), 32 to 42 MB each. You pick the language of your calls, and languages in the same row share one download:
 
 | Download | Languages |
 |---|---|
@@ -150,7 +151,7 @@ In some places everyone on a call must agree to be recorded. Follow the law wher
 
 ## Status
 
-Version 2.20 is tested on the Android 17 emulator in English and Hebrew. Call recording through Shizuku was tested on a Pixel 9 (Android 17). Three parts are not yet confirmed on a real phone: the built-in recording access, tested on Android 16 and 17 emulators, Wi-Fi calls on Samsung phones, and calls in apps that do not report them to Android, such as Telegram. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
+Version 2.21 is tested on the Android 17 emulator in English and Hebrew. Call recording through Shizuku was tested on a Pixel 9 (Android 17). Four parts are not yet confirmed on a real phone: silencing your side while muted, the built-in recording access, tested on Android 16 and 17 emulators, Wi-Fi calls on Samsung phones, and calls in apps that do not report them to Android, such as Telegram. If a call is not recorded, please [open an issue](../../issues/new/choose) with your phone model, Android version and the result of **Check now**.
 
 ## Building
 
@@ -171,7 +172,8 @@ Release builds are signed only when a `signing.properties` file with `storeFile`
 - [Shizuku](https://github.com/RikkaApps/Shizuku) (Apache-2.0) for shell-level access without root
 - [BoringSSL](https://github.com/google/boringssl) (Apache-2.0) for pairing with the phone's wireless debugging
 - Call capture adapted from [scrcpy](https://github.com/Genymobile/scrcpy) (Apache-2.0)
-- [tinyasr](https://github.com/dkaraush/tinyasr) (GPL-3.0) for on-device speech recognition
+- [tinyasr](https://github.com/dkaraush/tinyasr) (Apache-2.0) for on-device speech recognition
+- [TinyASR models](https://huggingface.co/TelegramMessenger/TinyASR) (Apache-2.0), trained primarily on [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) by ESPnet ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)). The Uzbek model was trained in collaboration with [kotib.ai](https://kotib.ai/)
 - [ML Kit GenAI Prompt API](https://developers.google.com/ml-kit/genai/prompt/android) for Gemini Nano
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT), [Gemma 4 E2B](https://huggingface.co/unsloth/gemma-4-E2B-it-qat-GGUF) (Apache-2.0) and [Qwen3.5 2B](https://huggingface.co/Qwen/Qwen3.5-2B) (Apache-2.0) for summaries with a downloaded model
 - [BGE-M3](https://huggingface.co/BAAI/bge-m3) (MIT) for AI search, also with llama.cpp

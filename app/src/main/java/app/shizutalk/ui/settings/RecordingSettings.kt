@@ -69,6 +69,12 @@ fun RecordingPage(readiness: Readiness, onOpenApps: () -> Unit) {
     Section(stringResource(R.string.settings_audio))
     Group {
         RecordingQualityRow()
+        SwitchRow(
+            stringResource(R.string.mute_side_title),
+            stringResource(if (settings.recordMono) R.string.mute_side_mono else R.string.mute_side_hint),
+            settings.muteMySide && !settings.recordMono,
+            enabled = !settings.recordMono,
+        ) { settings.muteMySide = it }
         VibrateRow()
     }
 }

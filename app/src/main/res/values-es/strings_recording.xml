@@ -22,4 +22,7 @@
     <string name="rules_remove">Quitar</string>
     <string name="vibrate_title">Vibrar al iniciar y detener la grabación</string>
     <string name="vibrate_hint">Una vibración corta al iniciar y dos al detenerse.</string>
+    <string name="mute_side_title">Silenciar mi voz con el micrófono silenciado</string>
+    <string name="mute_side_hint">Si silencias el micrófono en una llamada telefónica, tu voz se graba como silencio hasta que lo vuelvas a activar. La otra persona se sigue grabando.</string>
+    <string name="mute_side_mono">Requiere Estéreo, porque Mono mezcla ambas voces en un solo canal. Cámbialo en Calidad de grabación.</string>
 </resources>

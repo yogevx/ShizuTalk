@@ -6,7 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
-val tinyasrCommit = "39021c5372df3d311c9968583c60331e03ab097b"
+val tinyasrCommit = "82df8aaa266baacd80f54f80459028dd24e55b31"
 val tinyasrDir = layout.buildDirectory.dir("tinyasr").get().asFile
 
 val signingProps = Properties().apply {
@@ -24,8 +24,8 @@ android {
 
         minSdk = 34
         targetSdk = 37
-        versionCode = 36
-        versionName = "2.20"
+        versionCode = 37
+        versionName = "2.21"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk { abiFilters += "arm64-v8a" }
         externalNativeBuild {

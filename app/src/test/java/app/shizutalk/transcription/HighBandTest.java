@@ -6,7 +6,7 @@ import org.junit.Test;
 
 public class HighBandTest {
     private static double db(double... hz) {
-        HighBand b = new HighBand();
+        HighBand b = new HighBand(4500);
         for (int i = 0; i < 16000; i++) {
             double v = 0;
             for (double f : hz) v += Math.sin(2 * Math.PI * f * i / 16000.0);

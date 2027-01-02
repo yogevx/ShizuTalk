@@ -265,7 +265,7 @@
     <string name="about_updates">التحديثات والملاحظات</string>
     <string name="about_updates_hint">الإصدارات الجديدة والإبلاغ عن الأخطاء على GitHub</string>
     <string name="about_credits">تم إنشاؤه باستخدام</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · التقاط المكالمات مقتبس من scrcpy (Apache-2.0) · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · نماذج الكلام: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano عبر ML Kit</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · التقاط المكالمات مقتبس من scrcpy (Apache-2.0) · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · نماذج الكلام: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano عبر ML Kit</string>
     <string name="about_licenses">التراخيص</string>
     <string name="about_licenses_hint">برامج الجهات الخارجية ونماذج الكلام</string>
     <string name="about_law">قوانين التسجيل</string>

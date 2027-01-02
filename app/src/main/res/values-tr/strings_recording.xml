@@ -22,4 +22,7 @@
     <string name="rules_remove">Kaldır</string>
     <string name="vibrate_title">Kayıt başlayınca ve durunca titreşim</string>
     <string name="vibrate_hint">Başladığında bir kısa titreşim, durduğunda iki.</string>
+    <string name="mute_side_title">Sesim kapalıyken benim tarafımı sessiz kaydet</string>
+    <string name="mute_side_hint">Bir telefon görüşmesinde mikrofonu sessize aldığınızda, sesi tekrar açana kadar sizin tarafınız sessiz kaydedilir. Karşı taraf kaydedilmeye devam eder.</string>
+    <string name="mute_side_mono">Stereo gerekir, çünkü Mono iki tarafı tek kanalda birleştirir. Bunu Kayıt kalitesi bölümünden değiştirin.</string>
 </resources>

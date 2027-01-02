@@ -38,10 +38,10 @@ final class SpeechEngine {
     }
 
     static List<TimedWords.Word> transcribe(File root, File audio, int channel, SpeechPack pack, String names, Job job, Analysis a,
-                                            boolean[] leaked, boolean[] otherVoice) throws IOException {
+                                            boolean[] leaked, boolean[] otherVoice, boolean latinCall) throws IOException {
         if (isSilent(a)) return Collections.emptyList();
-        return TinyEngine.transcribe(pack.model, root, pack.code, pack.writesLatin(), names, audio, channel, a, leaked, otherVoice,
-                levelGain(a.peak), job);
+        return TinyEngine.transcribe(pack.model, root, pack.code, pack.writesLatin(), names, audio, channel, a,
+                Hum.muted(leaked, a.energy, a.high, a.frames), otherVoice, latinCall, levelGain(a.peak), job);
     }
 
     static List<Piece> lines(List<TimedWords.Word> words, Analysis a, List<TimedWords.Word> otherSide) {
@@ -54,17 +54,19 @@ final class SpeechEngine {
 
     static final class Analysis {
         float[] energy = new float[4096];
+        float[] high = new float[4096];
         int frames;
         long samples;
         float peak;
         int inputRate;
         int inputChannels;
-        final HighBand band = new HighBand();
+        final HighBand band = new HighBand(4500);
+        final HighBand voice = new HighBand(Hum.VOICE_HZ);
     }
 
     static Analysis analyse(File audio, int channel, Job job) throws IOException {
         Analysis a = new Analysis();
-        final double[] acc = {0};
+        final double[] acc = {0, 0};
         final int[] inFrame = {0};
         int[] format = AudioStream.decode(audio, channel, (y, n) -> {
             if (job.isCancelled()) throw new CancellationException();
@@ -74,10 +76,17 @@ final class SpeechEngine {
                 if (abs > a.peak) a.peak = abs;
                 acc[0] += v * v;
                 a.band.push(v);
+                double h = a.voice.push(v);
+                acc[1] += h * h;
                 if (++inFrame[0] == FRAME) {
-                    if (a.frames == a.energy.length) a.energy = Arrays.copyOf(a.energy, a.frames * 2);
+                    if (a.frames == a.energy.length) {
+                        a.energy = Arrays.copyOf(a.energy, a.frames * 2);
+                        a.high = Arrays.copyOf(a.high, a.frames * 2);
+                    }
+                    a.high[a.frames] = (float) (acc[1] / FRAME);
                     a.energy[a.frames++] = (float) (acc[0] / FRAME);
                     acc[0] = 0;
+                    acc[1] = 0;
                     inFrame[0] = 0;
                 }
             }

@@ -2,6 +2,7 @@ package app.shizutalk.shell
 
 import android.content.Context
 import android.media.AudioFormat
+import android.media.AudioManager
 import android.media.AudioRecord
 import android.media.MediaRecorder
 import android.os.Bundle
@@ -59,6 +60,12 @@ class CallCapture(
     }
 
     private val ctx = shellContext(context)
+    private val mute = if (options.getBoolean(CaptureOptions.MUTE_MY_SIDE)) {
+        runCatching { ctx?.getSystemService(AudioManager::class.java) }.getOrNull()?.let { audio -> MuteGate({ audio.isMicrophoneMute }) }
+            .also { if (it == null) Log.w(TAG, "no audio service, my side is recorded while the microphone is muted") }
+    } else {
+        null
+    }
     @Volatile private var running = false
     @Volatile private var up: AudioRecord? = null
     @Volatile private var down: AudioRecord? = null
@@ -135,6 +142,7 @@ class CallCapture(
                 options.getString(CaptureOptions.FORMAT), options.getInt(CaptureOptions.QUALITY, AudioQuality.STANDARD),
             )
             Log.i(TAG, "recording: mode=${CaptureModes.name(mode)} channels=$channels codec=${writer.codec} bitrate=${writer.bitRate}")
+            if (mute != null && mode == CaptureModes.MIXED) Log.w(TAG, "both sides come in one line, my side is recorded while the microphone is muted")
             started.countDown()
             loop(writer, mode, channels, s)
             Log.i(TAG, "loop ended after ${writer.durationMs} ms")
@@ -199,6 +207,10 @@ class CallCapture(
         val theirs = ShortArray(FRAME)
         val spare = ShortArray(FRAME)
         fun wifi(x: ShortArray, y: ShortArray?): Boolean {
+            if (BuildConfig.DEBUG && options.getBoolean(CaptureOptions.TEST_LINE_TONE)) {
+                tone(x, 440, elapsedMs)
+                y?.let { tone(it, 660, elapsedMs) }
+            }
             if (BuildConfig.DEBUG && elapsedMs < options.getInt(CaptureOptions.TEST_LINE_SILENT_MS)) {
                 x.fill(0)
                 y?.fill(0)
@@ -237,7 +249,24 @@ class CallCapture(
             }
             return true
         }
+        var mutedNow = false
+        var muteUnreadable = false
         fun write(mine: ShortArray, other: ShortArray) {
+            if (mute != null && mine !== other) {
+                val muted = mute.apply(mine, elapsedMs)
+                if (mute.unreadable != muteUnreadable) {
+                    muteUnreadable = mute.unreadable
+                    if (muteUnreadable) {
+                        Log.w(TAG, "mute state cannot be read at $elapsedMs ms, my side is recorded while the microphone is muted")
+                    } else {
+                        Log.i(TAG, "mute state can be read again at $elapsedMs ms")
+                    }
+                }
+                if (muted != mutedNow) {
+                    mutedNow = muted
+                    Log.i(TAG, if (muted) "microphone muted at $elapsedMs ms, my side is silent" else "microphone unmuted at $elapsedMs ms")
+                }
+            }
             if (channels == 2) {
                 left.add(mine)
                 right.add(other)
@@ -410,6 +439,11 @@ class CallCapture(
             off += n
         }
         return off
+    }
+
+    private fun tone(x: ShortArray, hz: Int, atMs: Long) {
+        val start = atMs * RATE / 1000
+        for (i in x.indices) x[i] = (8_000 * kotlin.math.sin(2 * Math.PI * hz * (start + i) / RATE)).toInt().toShort()
     }
 
     private fun peak(x: ShortArray): Int {

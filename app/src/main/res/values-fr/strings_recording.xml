@@ -22,4 +22,7 @@
     <string name="rules_remove">Retirer</string>
     <string name="vibrate_title">Vibrer au début et à la fin de l\'enregistrement</string>
     <string name="vibrate_hint">Une courte vibration au début, deux à la fin.</string>
+    <string name="mute_side_title">Couper ma voix quand le micro est coupé</string>
+    <string name="mute_side_hint">Quand vous coupez le micro pendant un appel téléphonique, votre voix est enregistrée comme du silence jusqu\'à ce que vous le réactiviez. Votre interlocuteur est toujours enregistré.</string>
+    <string name="mute_side_mono">Nécessite Stéréo, car Mono mélange les deux voix sur un seul canal. Modifiez-le dans Qualité d\'enregistrement.</string>
 </resources>

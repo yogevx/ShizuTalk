@@ -22,4 +22,7 @@
     <string name="rules_remove">Hapus</string>
     <string name="vibrate_title">Getar saat perekaman dimulai dan berhenti</string>
     <string name="vibrate_hint">Satu getaran singkat saat dimulai, dua saat berhenti.</string>
+    <string name="mute_side_title">Senyapkan sisi saya saat dibisukan</string>
+    <string name="mute_side_hint">Saat Anda membisukan mikrofon dalam panggilan telepon, sisi Anda direkam sebagai senyap sampai Anda mengaktifkannya lagi. Lawan bicara tetap direkam.</string>
+    <string name="mute_side_mono">Perlu Stereo, karena Mono menggabungkan kedua sisi dalam satu saluran. Ubah di Kualitas rekaman.</string>
 </resources>

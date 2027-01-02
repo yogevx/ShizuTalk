@@ -209,7 +209,7 @@
     <string name="about_updates">Updates und Feedback</string>
     <string name="about_updates_hint">Neue Versionen und Fehlerberichte auf GitHub</string>
     <string name="about_credits">Erstellt mit</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · Anrufaufnahme angepasst von scrcpy (Apache-2.0) · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · Sprachmodelle: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano über ML Kit</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · Anrufaufnahme angepasst von scrcpy (Apache-2.0) · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · Sprachmodelle: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano über ML Kit</string>
     <string name="about_licenses">Lizenzen</string>
     <string name="about_licenses_hint">Software und Sprachmodelle von Drittanbietern</string>
     <string name="about_law">Gesetze zur Anrufaufnahme</string>

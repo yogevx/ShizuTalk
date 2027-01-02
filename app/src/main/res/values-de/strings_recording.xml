@@ -22,4 +22,7 @@
     <string name="rules_remove">Entfernen</string>
     <string name="vibrate_title">Vibrieren, wenn die Aufnahme beginnt und endet</string>
     <string name="vibrate_hint">Einmal kurz zu Beginn, zweimal am Ende.</string>
+    <string name="mute_side_title">Meine Seite stumm, wenn ich stummschalte</string>
+    <string name="mute_side_hint">Wenn du in einem Telefonat das Mikrofon stummschaltest, wird deine Seite als Stille aufgenommen, bis du es wieder einschaltest. Die andere Person wird weiter aufgenommen.</string>
+    <string name="mute_side_mono">Braucht Stereo, weil Mono beide Seiten in einem Kanal mischt. Ändere es unter Aufnahmequalität.</string>
 </resources>

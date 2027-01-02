@@ -209,7 +209,7 @@
     <string name="about_updates">Updates and feedback</string>
     <string name="about_updates_hint">New versions and bug reports on GitHub</string>
     <string name="about_credits">Built with</string>
-    <string name="about_credits_text">Shizuku (Apache-2.0) · call capture adapted from scrcpy (Apache-2.0) · tinyasr (GPL-3.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · speech models: TinyASR (GPL-3.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano through ML Kit</string>
+    <string name="about_credits_text">Shizuku (Apache-2.0) · call capture adapted from scrcpy (Apache-2.0) · tinyasr (Apache-2.0) · BoringSSL (Apache-2.0) · llama.cpp (MIT) · LAME (LGPL) · speech models: TinyASR (Apache-2.0) · Gemma, Qwen (Apache-2.0) · BGE-M3 (MIT) · Gemini Nano through ML Kit</string>
     <string name="about_licenses">Licenses</string>
     <string name="about_licenses_hint">Third-party software and speech models</string>
     <string name="about_law">Recording laws</string>

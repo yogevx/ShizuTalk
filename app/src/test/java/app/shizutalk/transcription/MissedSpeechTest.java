@@ -151,12 +151,13 @@ public class MissedSpeechTest {
     public void latinIsDoubtedOnlyWhenTheLanguageAndTheCallAreInAnotherScript() {
         List<TimedWords.Word> hebrew = Arrays.asList(word("שלום", 1, 1.3), word("לכולם", 1.4, 1.8), word("He", 4, 4.1));
         List<TimedWords.Word> english = new ArrayList<>();
-        for (int i = 0; i < 12; i++) english.add(word("morning", i, i + 0.5));
-        assertTrue(MissedSpeech.doubtsLatin(false, hebrew));
-        assertTrue(MissedSpeech.doubtsLatin(false, Collections.singletonList(word("He", 4, 4.1))));
-        assertTrue(MissedSpeech.doubtsLatin(false, Collections.emptyList()));
-        assertTrue(!MissedSpeech.doubtsLatin(false, english));
-        assertTrue(!MissedSpeech.doubtsLatin(true, hebrew));
+        String[] said = "I wanted to ask you something about the meeting tomorrow morning".split(" ");
+        for (int i = 0; i < said.length; i++) english.add(word(said[i], i, i + 0.5));
+        assertTrue(MissedSpeech.doubtsLatin(false, false, hebrew));
+        assertTrue(MissedSpeech.doubtsLatin(false, false, Collections.singletonList(word("He", 4, 4.1))));
+        assertTrue(MissedSpeech.doubtsLatin(false, false, Collections.emptyList()));
+        assertTrue(!MissedSpeech.doubtsLatin(false, false, english));
+        assertTrue(!MissedSpeech.doubtsLatin(true, false, hebrew));
     }
 
     @Test
@@ -184,6 +185,59 @@ public class MissedSpeechTest {
         boolean[] voice = MissedSpeech.voice(other, 1000, leaked);
         assertTrue(MissedSpeech.talking(voice, new MissedSpeech.Span(150, 250)));
         assertTrue(!MissedSpeech.talking(voice, new MissedSpeech.Span(500, 560)));
+    }
+
+    @Test
+    public void aFewLatinWordsOverAndOverAreDoubted() {
+        List<TimedWords.Word> hum = new ArrayList<>();
+        String[] said = {"He", "just", "went", "back"};
+        for (int i = 0; i < 60; i++) hum.add(word(said[i % said.length], i, i + 0.5));
+        assertTrue(MissedSpeech.doubtsLatin(false, false, hum));
+    }
+
+    @Test
+    public void latinRepliesAreDoubtedUnlessTheOtherSideSpeaksLatin() {
+        List<TimedWords.Word> replies = new ArrayList<>();
+        String[] said = {"Hello,", "Okay,", "yeah.", "Maybe,", "Something.", "Really,", "never.", "Morning,", "Tomorrow."};
+        for (int i = 0; i < said.length; i++) replies.add(word(said[i], i * 5, i * 5 + 0.5));
+        assertTrue(MissedSpeech.doubtsLatin(false, false, replies));
+        assertTrue(!MissedSpeech.doubtsLatin(false, true, replies));
+        assertTrue(MissedSpeech.doubtsLatin(false, true, Arrays.asList(word("שלום", 1, 1.3), word("לכולם", 1.4, 1.8), word("He", 4, 4.1))));
+    }
+
+    @Test
+    public void oneCopyIsFollowedByAShortOrALongSilence() {
+        float[] clip = new float[3200];
+        Arrays.fill(clip, 0.5f);
+        float[] brief = MissedSpeech.once(clip, false);
+        float[] longer = MissedSpeech.once(clip, true);
+        assertEquals(clip.length, countNonZero(brief));
+        assertEquals(clip.length, countNonZero(longer));
+        assertTrue(longer.length - brief.length > MissedSpeech.RATE / 2);
+        assertEquals(0, brief[0], 0);
+    }
+
+    @Test
+    public void wordsHeardInOneCopyKeepTheirPlaceInTheCall() {
+        double lead = (double) MissedSpeech.CONTEXT / MissedSpeech.RATE;
+        List<TimedWords.Word> heard = Arrays.asList(word("tomorrow", lead - 0.6, lead - 0.3), word("no", lead + 0.1, lead + 0.9));
+        List<TimedWords.Word> out = MissedSpeech.placed(heard, MissedSpeech.RATE / 2, 7, MissedSpeech.CONTEXT);
+        assertEquals(1, out.size());
+        assertEquals("no", out.get(0).text);
+        assertEquals(7.1, out.get(0).start, 1e-6);
+        assertEquals(7.5, out.get(0).end, 1e-6);
+    }
+
+    @Test
+    public void twoListensAgreeOnTheSameWordOrOneLetterApart() {
+        List<TimedWords.Word> none = new ArrayList<>();
+        assertTrue(MissedSpeech.alike(Collections.singletonList(word("No.", 1, 1.2)), Collections.singletonList(word("no", 1, 1.2))));
+        assertTrue(MissedSpeech.alike(Collections.singletonList(word("seven", 1, 1.2)), Collections.singletonList(word("sevens", 1, 1.2))));
+        assertTrue(MissedSpeech.alike(Collections.singletonList(word("seven", 1, 1.2)), Collections.singletonList(word("sever", 1, 1.2))));
+        assertTrue(!MissedSpeech.alike(Collections.singletonList(word("no", 1, 1.2)), Collections.singletonList(word("now", 1, 1.2))));
+        assertTrue(!MissedSpeech.alike(Collections.singletonList(word("seven", 1, 1.2)), Collections.singletonList(word("severe", 1, 1.2))));
+        assertTrue(!MissedSpeech.alike(none, none));
+        assertTrue(!MissedSpeech.alike(none, Collections.singletonList(word("no", 1, 1.2))));
     }
 
     private static int countNonZero(float[] x) {

@@ -15,7 +15,7 @@ class Settings internal constructor(private val prefs: SharedPreferences) {
         }
 
         internal val RESET_KEYS = listOf(
-            "recordFormat", "recordQuality", "recordMono",
+            "recordFormat", "recordQuality", "recordMono", "muteMySide",
             "playbackBoostDb", "playbackSpeed", "skipSilence", "splitSides", "evenSides", "earpieceMode",
             "notifyOnePerCall", "notifySaved", "notifyTranscript", "notifySummary", "notifyOffer", "notifyProblems", "notifyShizuku", "notifyUpdate",
             "autoUpdateCheck",
@@ -74,6 +74,10 @@ class Settings internal constructor(private val prefs: SharedPreferences) {
     var recordMono: Boolean
         get() = prefs.getBoolean("recordMono", false)
         set(v) { prefs.edit().putBoolean("recordMono", v).apply(); changed() }
+
+    var muteMySide: Boolean
+        get() = prefs.getBoolean("muteMySide", false)
+        set(v) { prefs.edit().putBoolean("muteMySide", v).apply(); changed() }
 
     var playbackBoostDb: Int
         get() = prefs.getInt("playbackBoostDb", 0)

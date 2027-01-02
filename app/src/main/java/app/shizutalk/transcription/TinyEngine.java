@@ -10,7 +10,9 @@ import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CancellationException;
 
 final class TinyEngine {
@@ -28,7 +30,7 @@ final class TinyEngine {
 
     static synchronized List<TimedWords.Word> transcribe(SpeechModel model, File root, String language, boolean latin, String names,
                                                             File audio, int channel, SpeechEngine.Analysis a, boolean[] leaked,
-                                                            boolean[] otherVoice, float gain, SpeechEngine.Job job)
+                                                            boolean[] otherVoice, boolean latinCall, float gain, SpeechEngine.Job job)
             throws IOException {
         int big = TinyAsr.pin();
         long file = 0;
@@ -40,7 +42,7 @@ final class TinyEngine {
             List<TimedWords.Word> kept = words;
             List<TimedWords.Word> missed = new ArrayList<>();
             try {
-                boolean doubt = MissedSpeech.doubtsLatin(latin, words);
+                boolean doubt = MissedSpeech.doubtsLatin(latin, latinCall, words);
                 List<TimedWords.Word> trusted = doubt ? MissedSpeech.trusted(words) : words;
                 missed = missed(language, audio, channel, a, leaked, otherVoice, trusted, doubt, job);
                 kept = trusted;
@@ -122,31 +124,37 @@ final class TinyEngine {
             }
             pos[0] += n;
         });
-        List<Integer> retry = new ArrayList<>();
+        List<Integer> silent = new ArrayList<>(), retry = new ArrayList<>();
         for (int i = 0; i < clips.length; i++) {
             if (job.isCancelled()) throw new CancellationException();
             MissedSpeech.Span span = spans.get(i);
             if (clips[i] != null) {
                 List<TimedWords.Word> heard = again(language, null, MissedSpeech.level(clips[i]), span.from / 100.0, doubt, job);
                 found.addAll(heard);
-                if (heard.isEmpty() && !MissedSpeech.talking(otherVoice, span) && retry.size() < MissedSpeech.MOST_RETRIES
-                        && span.to - span.from <= MissedSpeech.RETRY_FRAMES && (long) span.from * FRAME >= RATE / 2) {
-                    retry.add(i);
+                if (heard.isEmpty() && span.to - span.from <= MissedSpeech.RETRY_FRAMES) {
+                    silent.add(i);
+                    if (!MissedSpeech.talking(otherVoice, span) && retry.size() < MissedSpeech.MOST_RETRIES && (long) span.from * FRAME >= RATE / 2) {
+                        retry.add(i);
+                    }
                 }
             }
-            job.onProgress(0.9f + 0.07f * (i + 1) / clips.length);
+            job.onProgress(0.9f + 0.05f * (i + 1) / clips.length);
         }
         int first = found.size();
+        Map<Integer, float[]> before = new HashMap<>();
         if (!retry.isEmpty()) {
             try {
-                float[][] before = before(audio, spans, retry, job);
-                for (int k = 0; k < before.length; k++) {
+                float[][] sounds = before(audio, spans, retry, job);
+                for (int k = 0; k < sounds.length; k++) {
                     if (job.isCancelled()) throw new CancellationException();
                     int i = retry.get(k);
-                    if (before[k] != null) {
-                        found.addAll(again(language, MissedSpeech.level(before[k]), clips[i], spans.get(i).from / 100.0, doubt, job));
+                    if (sounds[k] != null) {
+                        before.put(i, MissedSpeech.level(sounds[k]));
+                        List<TimedWords.Word> heard = again(language, sounds[k], clips[i], spans.get(i).from / 100.0, doubt, job);
+                        found.addAll(heard);
+                        if (!heard.isEmpty()) silent.remove((Integer) i);
                     }
-                    job.onProgress(0.97f + 0.03f * (k + 1) / before.length);
+                    job.onProgress(0.95f + 0.02f * (k + 1) / sounds.length);
                 }
             } catch (CancellationException e) {
                 throw e;
@@ -154,9 +162,32 @@ final class TinyEngine {
                 Log.w(TAG, "listening again with the call before failed", e);
             }
         }
-        Log.i(TAG, "second pass: " + spans.size() + " spans without words, " + first + " words found, "
-                + (found.size() - first) + " more with the call before them in " + retry.size() + " retries");
+        int second = found.size();
+        for (int k = 0; k < silent.size() && k < MissedSpeech.MOST_ALONE; k++) {
+            if (job.isCancelled()) throw new CancellationException();
+            int i = silent.get(k);
+            found.addAll(alone(language, before.get(i), clips[i], spans.get(i).from / 100.0, doubt, job));
+            job.onProgress(0.97f + 0.03f * (k + 1) / silent.size());
+        }
+        Log.i(TAG, "second pass: " + spans.size() + " spans without words, " + first + " words found, " + (second - first)
+                + " more with the call before them in " + retry.size() + " retries, " + (found.size() - second) + " more alone");
         return found;
+    }
+
+    private static List<TimedWords.Word> alone(String language, float[] before, float[] clip, double at, boolean doubt, SpeechEngine.Job job)
+            throws IOException {
+        List<TimedWords.Word> brief = once(language, MissedSpeech.once(clip, false), 0, clip.length, at, doubt, job);
+        List<TimedWords.Word> longer = once(language, MissedSpeech.once(clip, true), 0, clip.length, at, doubt, job);
+        if (MissedSpeech.alike(brief, longer)) return brief;
+        if (before == null || brief.isEmpty() && longer.isEmpty()) return new ArrayList<>();
+        List<TimedWords.Word> after = once(language, MissedSpeech.once(before, clip, false), before.length, clip.length, at, doubt, job);
+        return MissedSpeech.alike(brief, after) ? brief : MissedSpeech.alike(longer, after) ? longer : new ArrayList<>();
+    }
+
+    private static List<TimedWords.Word> once(String language, float[] sound, int before, int length, double at, boolean doubt, SpeechEngine.Job job)
+            throws IOException {
+        List<TimedWords.Word> words = MissedSpeech.placed(listen(language, sound, job), length, at, before);
+        return doubt ? MissedSpeech.notLatin(words) : words;
     }
 
     private static float[][] before(File audio, List<MissedSpeech.Span> spans, List<Integer> retry, SpeechEngine.Job job) throws IOException {
@@ -178,17 +209,21 @@ final class TinyEngine {
 
     private static List<TimedWords.Word> again(String language, float[] before, float[] clip, double at, boolean doubt, SpeechEngine.Job job)
             throws IOException {
-        float[] sound = before == null ? MissedSpeech.twice(clip) : MissedSpeech.twice(before, clip);
+        List<TimedWords.Word> heard = listen(language, before == null ? MissedSpeech.twice(clip) : MissedSpeech.twice(before, clip), job);
+        List<TimedWords.Word> agreed = before == null
+                ? MissedSpeech.agreed(heard, clip.length, at)
+                : MissedSpeech.agreed(heard, clip.length, at, before.length);
+        return doubt ? MissedSpeech.notLatin(agreed) : agreed;
+    }
+
+    private static List<TimedWords.Word> listen(String language, float[] sound, SpeechEngine.Job job) throws IOException {
         long file = TinyAsr.fileNew(models, language, BEAM, new byte[0]);
         try {
             TinyAsr.filePush(file, sound, sound.length);
             TinyAsr.fileFinish(file);
             List<TimedWords.Word> heard = new ArrayList<>();
             drain(file, heard, job);
-            List<TimedWords.Word> agreed = before == null
-                    ? MissedSpeech.agreed(heard, clip.length, at)
-                    : MissedSpeech.agreed(heard, clip.length, at, before.length);
-            return doubt ? MissedSpeech.notLatin(agreed) : agreed;
+            return heard;
         } finally {
             TinyAsr.fileFree(file);
         }

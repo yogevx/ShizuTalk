@@ -19,8 +19,10 @@ object CaptureOptions {
     const val QUALITY = "quality"
     const val MONO = "mono"
     const val APP_CALL = "appCall"
+    const val MUTE_MY_SIDE = "muteMySide"
     const val TEST_LINE_SILENT_MS = "testLineSilentMs"
     const val TEST_MIC_SILENT_STEPS = "testMicSilentSteps"
+    const val TEST_LINE_TONE = "testLineTone"
 }
 
 object CaptureErrors {

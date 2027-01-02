@@ -74,7 +74,9 @@ object Recorder {
             putInt(CaptureOptions.QUALITY, AudioQuality.captureQuality(format, settings.recordQuality))
             putBoolean(CaptureOptions.MONO, settings.recordMono)
             putBoolean(CaptureOptions.APP_CALL, settings.appCall)
+            putBoolean(CaptureOptions.MUTE_MY_SIDE, settings.muteMySide && !settings.recordMono)
             if (BuildConfig.DEBUG) {
+                putBoolean(CaptureOptions.TEST_LINE_TONE, File(context.filesDir, "debug/line-tone").exists())
                 val test = runCatching { File(context.filesDir, "debug/silent-line").readText().trim().split(' ').map { it.toInt() } }.getOrDefault(emptyList())
                 putInt(CaptureOptions.TEST_LINE_SILENT_MS, test.getOrElse(0) { 0 })
                 putInt(CaptureOptions.TEST_MIC_SILENT_STEPS, test.getOrElse(1) { 0 })

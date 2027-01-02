@@ -80,10 +80,12 @@ object Speech {
             val theirs = SpeechEngine.analyse(audio, 1, job(0f, 0f))
             onProgress(0.1f)
             val (mineLeaked, theirsLeaked) = Crosstalk.split(mine.energy, mine.frames, theirs.energy, theirs.frames)
-            val meWords = SpeechEngine.transcribe(root, audio, 0, pack, names, job(0.1f, 0.45f), mine, mineLeaked, voice(theirs, theirsLeaked))
-            val themWords = SpeechEngine.transcribe(root, audio, 1, pack, names, job(0.55f, 0.45f), theirs, theirsLeaked, voice(mine, mineLeaked))
-            val me = SpeechEngine.lines(meWords, mine, themWords).map { it.toSegment(Speaker.ME) }
-            val them = SpeechEngine.lines(themWords, theirs, meWords).map { it.toSegment(Speaker.THEM) }
+            val heard = TwoSides.transcribe(
+                root, audio, pack, names, mine, mineLeaked, theirs, theirsLeaked,
+                Crosstalk.echo(mine.energy, mine.frames, theirs.energy, theirs.frames), job(0.1f, 0.45f), job(0.55f, 0.45f),
+            )
+            val me = SpeechEngine.lines(heard.mine, mine, heard.theirs).map { it.toSegment(Speaker.ME) }
+            val them = SpeechEngine.lines(heard.theirs, theirs, heard.mine).map { it.toSegment(Speaker.THEM) }
             val levels = mapOf(Speaker.ME to level(mine), Speaker.THEM to level(theirs))
             raw = TranscriptMerge.merge(me, them)
             kept = SpeechGate.clean(raw, record.durationMs) { levels[it.speaker]?.snrDb(it.startMs, it.endMs) }
@@ -98,12 +100,14 @@ object Speech {
             val (mineLeaked, theirsLeaked) = Crosstalk.split(mine.energy, minOf(cut, mine.frames), theirs.energy, minOf(cut, theirs.frames))
             val mineMuted = SideCut.mutedFrom(mineLeaked, cut, mine.frames)
             val theirsMuted = SideCut.mutedFrom(theirsLeaked, cut, theirs.frames)
-            val meWords = SpeechEngine.transcribe(root, audio, 0, pack, names, job(0.1f, 0.3f), mine, mineMuted, voice(theirs, theirsMuted))
-            val themWords = SpeechEngine.transcribe(root, audio, 1, pack, names, job(0.4f, 0.3f), theirs, theirsMuted, voice(mine, mineMuted))
-            val me = SpeechEngine.lines(meWords, mine, themWords).map { it.toSegment(Speaker.ME) }
-            val them = SpeechEngine.lines(themWords, theirs, meWords).map { it.toSegment(Speaker.THEM) }
+            val heard = TwoSides.transcribe(
+                root, audio, pack, names, mine, mineMuted, theirs, theirsMuted,
+                Crosstalk.echo(mine.energy, minOf(cut, mine.frames), theirs.energy, minOf(cut, theirs.frames)), job(0.1f, 0.3f), job(0.4f, 0.3f),
+            )
+            val me = SpeechEngine.lines(heard.mine, mine, heard.theirs).map { it.toSegment(Speaker.ME) }
+            val them = SpeechEngine.lines(heard.theirs, theirs, heard.mine).map { it.toSegment(Speaker.THEM) }
             val rest = SpeechEngine.lines(
-                SpeechEngine.transcribe(root, audio, -1, pack, names, job(0.7f, 0.3f), all, SideCut.mutedBefore(cut, all.frames), null),
+                SpeechEngine.transcribe(root, audio, -1, pack, names, job(0.7f, 0.3f), all, SideCut.mutedBefore(cut, all.frames), null, false),
                 all, emptyList(),
             ).map { it.toSegment(Speaker.UNKNOWN) }
             val levels = mapOf(Speaker.ME to level(mine), Speaker.THEM to level(theirs), Speaker.UNKNOWN to level(all))
@@ -113,7 +117,7 @@ object Speech {
             analysis = all
         } else {
             val all = SpeechEngine.analyse(audio, -1, job(0f, 0f))
-            val pieces = SpeechEngine.lines(SpeechEngine.transcribe(root, audio, -1, pack, names, job(0f, 1f), all, null, null), all, emptyList())
+            val pieces = SpeechEngine.lines(SpeechEngine.transcribe(root, audio, -1, pack, names, job(0f, 1f), all, null, null, false), all, emptyList())
                 .map { it.toSegment(Speaker.UNKNOWN) }
             val level = level(all)
             raw = TranscriptMerge.merge(pieces)
@@ -145,8 +149,6 @@ object Speech {
     }
 
     private fun level(a: SpeechEngine.Analysis) = SpeechGate.Level(a.energy, a.frames)
-
-    private fun voice(a: SpeechEngine.Analysis, leaked: BooleanArray) = MissedSpeech.voice(a.energy, a.frames, leaked)
 
     private fun SpeechEngine.Piece.toSegment(speaker: Speaker) =
         Segment(from * 1000 / SpeechEngine.RATE, to * 1000 / SpeechEngine.RATE, speaker, text, WordTimes.encode(words))

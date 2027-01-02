@@ -22,4 +22,7 @@
     <string name="rules_remove">हटाएं</string>
     <string name="vibrate_title">रिकॉर्डिंग शुरू और बंद होने पर वाइब्रेट करें</string>
     <string name="vibrate_hint">शुरू होने पर एक छोटा वाइब्रेशन, रुकने पर दो।</string>
+    <string name="mute_side_title">म्यूट होने पर मेरी तरफ़ की आवाज़ बंद करें</string>
+    <string name="mute_side_hint">फ़ोन कॉल में माइक्रोफ़ोन म्यूट करने पर, अनम्यूट करने तक आपकी तरफ़ खामोशी रिकॉर्ड होती है। दूसरे व्यक्ति की आवाज़ रिकॉर्ड होती रहती है।</string>
+    <string name="mute_side_mono">इसके लिए स्टीरियो ज़रूरी है, क्योंकि मोनो दोनों तरफ़ की आवाज़ एक ही चैनल में मिला देता है। इसे रिकॉर्डिंग की क्वालिटी में बदलें।</string>
 </resources>
